@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="You have successfully logged out of PhishVision.">
+
+    <title>Logged Out | PhishVision</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <!-- LEFT BRANDING SECTION -->
+
+        <div class="auth-brand">
+
+            <a href="{{ url_for('home') }}" class="auth-logo">
+
+                <div class="pg-logo">
+
+                    <svg viewBox="0 0 50 50" fill="none">
+
+                        <path d="M25 3L44 10V23C44 35 36 43 25 48C14 43 6 35 6 23V10L25 3Z"
+                              stroke="currentColor"
+                              stroke-width="3"/>
+
+                        <path d="M17 25L22 30L34 18"
+                              stroke="currentColor"
+                              stroke-width="3"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+
+                    </svg>
+
+                </div>
+
+                <span class="brand-name">
+                    Phish<span class="brand-accent">Vision</span>
+                </span>
+
+            </a>
+
+
+            <div class="auth-brand-content">
+
+                <span class="auth-tag">YOUR DIGITAL SHIELD</span>
+
+                <h1>
+                    Stay Safe.
+                    <span>Stay Protected.</span>
+                </h1>
+
+                <p>
+                    Thank you for using PhishVision.
+                    Your digital protection journey doesn't end here.
+                    Stay alert and stay protected.
+                </p>
+
+                <div class="auth-security">
+
+                    <span>✓</span>
+                    Intelligent Phishing Detection
+
+                </div>
+
+                <div class="auth-security">
+
+                    <span>✓</span>
+                    Smarter Digital Security
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <footer class="auth-page-footer">
+
+                © 2026 PhishVision. All Rights Reserved.
+
+                <span>
+                    Built for a safer digital future.
+                </span>
+
+            </footer>
+
+        </div>
+
+
+        <!-- LOGOUT SUCCESS SECTION -->
+
+        <div class="auth-form-section">
+
+            <div class="auth-form-wrapper">
+
+
+                <!-- SUCCESS HEADING -->
+
+                <div class="auth-heading">
+
+                    <div class="pg-logo"
+                         style="margin: 0 auto 25px; width: 75px; height: 75px;">
+
+                        <svg viewBox="0 0 50 50" fill="none">
+
+                            <path d="M25 3L44 10V23C44 35 36 43 25 48C14 43 6 35 6 23V10L25 3Z"
+                                  stroke="currentColor"
+                                  stroke-width="3"/>
+
+                            <path d="M15 25L22 32L36 17"
+                                  stroke="currentColor"
+                                  stroke-width="3"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+
+                        </svg>
+
+                    </div>
+
+
+                    <span class="auth-tag">
+                        SESSION ENDED
+                    </span>
+
+
+                    <h2>
+                        You Have Logged Out!
+                    </h2>
+
+
+                    <p>
+                        You have successfully logged out of your
+                        PhishVision account.
+                    </p>
+
+                </div>
+
+
+                <!-- SUCCESS MESSAGE -->
+
+                <div class="flash-message success" role="status">
+
+                    Your session has been securely closed.
+
+                </div>
+
+
+                <!-- LOGIN AGAIN BUTTON -->
+
+                <a href="{{ url_for('login') }}"
+                   class="auth-submit"
+                   style="display: flex; justify-content: center; align-items: center; text-decoration: none;">
+
+                    Log In Again
+
+                    <span>→</span>
+
+                </a>
+
+
+                <!-- HOME PAGE LINK -->
+
+                <p class="auth-switch" style="margin-top: 25px;">
+
+                    Return to
+
+                    <a href="{{ url_for('home') }}">
+                        Home Page
+                    </a>
+
+                </p>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

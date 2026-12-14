@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="PhishVision AI-powered URL and Email Phishing Security Scanner.">
+
+    <title>Security Scanner | PhishVision</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        :root {
+            --bg: #050B08;
+            --bg-secondary: #08120C;
+            --card: #101D16;
+            --card-hover: #13251A;
+            --green: #00FF75;
+            --green-light: #75FFB2;
+            --text: #E2FFE9;
+            --muted: #A3C9AE;
+            --muted-dark: #789482;
+            --border: #245C3B;
+            --border-light: #164B32;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .scanner-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 18, 12, 0.96);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .scanner-nav-inner {
+            max-width: 1200px;
+            min-height: 76px;
+            margin: auto;
+            padding: 0 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .scanner-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: var(--green);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .scanner-brand i {
+            font-size: 27px;
+        }
+
+        .brand-tag {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 500;
+            display: block;
+            margin-top: 2px;
+            letter-spacing: 1px;
+        }
+
+        .scanner-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .scanner-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 10px 17px;
+
+            color: var(--green);
+            background: #0B1B12;
+
+            border: 1px solid var(--border);
+            border-radius: 9px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: 0.3s ease;
+        }
+
+        .scanner-nav-btn:hover {
+            background: var(--green);
+            color: #041109;
+            border-color: var(--green);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(0, 255, 117, 0.15);
+        }
+
+        /* ================= MAIN ================= */
+
+        .scanner-main {
+            min-height: calc(100vh - 150px);
+            padding: 55px 20px 70px;
+        }
+
+        .scanner-container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* ================= PAGE HEADER ================= */
+
+        .scanner-heading {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .heading-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 15px;
+
+            color: var(--green);
+            background: rgba(0, 255, 117, 0.07);
+
+            border: 1px solid rgba(0, 255, 117, 0.25);
+            border-radius: 30px;
+
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+
+            margin-bottom: 20px;
+        }
+
+        .heading-badge i {
+            font-size: 13px;
+        }
+
+        .scanner-heading h1 {
+            color: var(--text);
+            font-size: clamp(28px, 5vw, 39px);
+            font-weight: 800;
+            margin-bottom: 13px;
+        }
+
+        .scanner-heading h1 span {
+            color: var(--green);
+        }
+
+        .scanner-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* ================= STATUS ================= */
+
+        .scanner-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            margin-top: 20px;
+
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 10px var(--green);
+        }
+
+        /* ================= FLASH MESSAGES ================= */
+
+        .scanner-alert {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 14px 17px;
+            margin-bottom: 22px;
+
+            background: #10251A;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .scanner-alert i {
+            color: var(--green);
+            font-size: 19px;
+        }
+
+        .scanner-alert button {
+            margin-left: auto;
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .scanner-alert.danger {
+            border-color: #A33C3C;
+            background: #241010;
+        }
+
+        .scanner-alert.danger i {
+            color: #FF7777;
+        }
+
+        .scanner-alert.warning {
+            border-color: #94702C;
+            background: #241D0E;
+        }
+
+        .scanner-alert.warning i {
+            color: #FFD36A;
+        }
+
+        /* ================= SCANNER GRID ================= */
+
+        .scanner-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        /* ================= SCANNER CARDS ================= */
+
+        .scanner-card {
+            position: relative;
+            overflow: hidden;
+
+            background: var(--card);
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+            padding: 27px;
+
+            transition: 0.3s ease;
+        }
+
+        .scanner-card::before {
+            content: "";
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 3px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--green),
+                transparent
+            );
+
+            opacity: 0.65;
+        }
+
+        .scanner-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--green);
+            box-shadow: 0 12px 35px rgba(0, 255, 117, 0.07);
+        }
+
+        /* ================= CARD HEADER ================= */
+
+        .scanner-card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            margin-bottom: 25px;
+        }
+
+        .scanner-icon {
+            width: 53px;
+            height: 53px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            background: rgba(0, 255, 117, 0.08);
+            border: 1px solid var(--border);
+
+            border-radius: 13px;
+
+            color: var(--green);
+            font-size: 25px;
+        }
+
+        .scanner-card-header h3 {
+            color: var(--text);
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .scanner-card-header p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* ================= FORM ================= */
+
+        .scanner-label {
+            display: block;
+            margin-bottom: 10px;
+
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .scanner-label i {
+            color: var(--green);
+            margin-right: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper > i {
+            position: absolute;
+            top: 16px;
+            left: 14px;
+
+            color: var(--green);
+            font-size: 16px;
+        }
+
+        .scanner-input {
+            width: 100%;
+
+            background: var(--bg-secondary);
+            color: var(--text);
+
+            border: 1px solid var(--border);
+            border-radius: 9px;
+
+            padding: 14px 14px 14px 42px;
+
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        .scanner-input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(0, 255, 117, 0.09);
+        }
+
+        .scanner-input::placeholder {
+            color: var(--muted-dark);
+        }
+
+        textarea.scanner-input {
+            min-height: 190px;
+            resize: vertical;
+            line-height: 1.7;
+            padding-left: 14px;
+        }
+
+        .scanner-hint {
+            color: var(--muted-dark);
+            font-size: 11px;
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+
+        .scanner-hint i {
+            color: var(--green);
+            margin-right: 4px;
+        }
+
+        /* ================= EXAMPLES ================= */
+
+        .url-examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 14px;
+        }
+
+        .example-label {
+            width: 100%;
+            color: var(--muted-dark);
+            font-size: 10px;
+            margin-bottom: 2px;
+        }
+
+        .example-chip {
+            background: #0B1B12;
+            border: 1px solid var(--border-light);
+            color: var(--muted);
+
+            padding: 6px 9px;
+            border-radius: 6px;
+
+            font-size: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .example-chip:hover {
+            color: var(--green);
+            border-color: var(--green);
+        }
+
+        /* ================= TEXT COUNTER ================= */
+
+        .textarea-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 9px;
+        }
+
+        .character-count {
+            color: var(--muted-dark);
+            font-size: 10px;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .scanner-submit {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            margin-top: 23px;
+            padding: 14px;
+
+            background: var(--green);
+            color: #041109;
+
+            border: none;
+            border-radius: 9px;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .scanner-submit:hover {
+            background: var(--green-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 255, 117, 0.17);
+        }
+
+        .scanner-submit:disabled {
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
+        }
+
+        .scanner-submit i {
+            font-size: 16px;
+        }
+
+        /* ================= SECURITY INFO ================= */
+
+        .scanner-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+
+            margin-top: 28px;
+            padding: 19px;
+
+            background: #0B1B12;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+        }
+
+        .scanner-info > i {
+            color: var(--green);
+            font-size: 22px;
+        }
+
+        .scanner-info h4 {
+            color: var(--green-light);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .scanner-info p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .scanner-footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-light);
+
+            text-align: center;
+            padding: 20px;
+
+            color: var(--muted-dark);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .scanner-footer span {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 768px) {
+
+            .scanner-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scanner-main {
+                padding: 40px 17px 50px;
+            }
+
+            .scanner-card {
+                padding: 23px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .scanner-nav-inner {
+                min-height: 70px;
+                padding: 12px 16px;
+            }
+
+            .scanner-brand {
+                font-size: 20px;
+            }
+
+            .scanner-nav-btn {
+                padding: 9px 11px;
+                font-size: 11px;
+            }
+
+            .scanner-heading h1 {
+                font-size: 27px;
+            }
+
+            .scanner-card {
+                padding: 19px;
+            }
+
+            .scanner-card-header h3 {
+                font-size: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="scanner-navbar">
+
+    <div class="scanner-nav-inner">
+
+        <a href="{{ url_for('home') }}"
+           class="scanner-brand">
+
+            <i class="bi bi-shield-lock-fill"></i>
+
+            <span>
+                PhishVision
+                <small class="brand-tag">INTELLIGENT CYBER PROTECTION</small>
+            </span>
+
+        </a>
+
+
+        <div class="scanner-nav-links">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="scanner-nav-btn">
+
+                <i class="bi bi-grid-1x2-fill"></i>
+                Dashboard
+
+            </a>
+
+
+            <a href="{{ url_for('logout') }}"
+               class="scanner-nav-btn">
+
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="scanner-main">
+
+    <div class="scanner-container">
+
+
+        <!-- PAGE HEADING -->
+
+        <header class="scanner-heading">
+
+            <div class="heading-badge">
+
+                <i class="bi bi-shield-check"></i>
+
+                AI-POWERED SECURITY
+
+            </div>
+
+
+            <h1>
+                Security <span>Scanner</span>
+            </h1>
+
+
+            <p>
+                Protect yourself from online threats.
+                Analyze suspicious website URLs and email messages
+                using Machine Learning and Threat Intelligence.
+            </p>
+
+
+            <div class="scanner-status">
+
+                <span class="status-dot"></span>
+
+                PhishVision Detection System
+
+            </div>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="scanner-alert {{ category }}"
+                         role="alert">
+
+                        <i class="bi bi-info-circle-fill"></i>
+
+                        <span>{{ message }}</span>
+
+                        <button type="button"
+                                onclick="this.parentElement.remove()"
+                                aria-label="Close">
+
+                            &times;
+
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- ================= SCANNER GRID ================= -->
+
+        <div class="scanner-grid">
+
+
+            <!-- URL SCANNER -->
+
+            <section class="scanner-card">
+
+                <div class="scanner-card-header">
+
+                    <div class="scanner-icon">
+
+                        <i class="bi bi-globe2"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>URL Phishing Detection</h3>
+
+                        <p>
+                            Analyze website links for malicious activity.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form action="{{ url_for('scan') }}"
+                      method="POST"
+                      class="scanner-form"
+                      onsubmit="return handleScan(this)">
+
+
+                    <input type="hidden"
+                           name="scan_type"
+                           value="url">
+
+
+                    <label for="url_input"
+                           class="scanner-label">
+
+                        <i class="bi bi-link-45deg"></i>
+
+                        Website URL
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-globe"></i>
+
+                        <input type="text"
+                               id="url_input"
+                               name="user_input"
+                               class="scanner-input"
+                               placeholder="https://google.com"
+                               autocomplete="url"
+                               spellcheck="false"
+                               required>
+
+                    </div>
+
+
+                    <p class="scanner-hint">
+
+                        <i class="bi bi-info-circle"></i>
+
+                        Enter a complete website address to check its
+                        phishing risk.
+
+                    </p>
+
+
+                    <div class="url-examples">
+
+                        <span class="example-label">
+                            Example URLs:
+                        </span>
+
+                        <button type="button"
+                                class="example-chip"
+                                onclick="setURL('https://google.com')">
+
+                            google.com
+
+                        </button>
+
+                        <button type="button"
+                                class="example-chip"
+                                onclick="setURL('https://amazon.com')">
+
+                            amazon.com
+
+                        </button>
+
+                        <button type="button"
+                                class="example-chip"
+                                onclick="setURL('http://google-login.com')">
+
+                            google-login.com
+
+                        </button>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="scanner-submit">
+
+                        <i class="bi bi-search"></i>
+
+                        <span>Scan Website</span>
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- EMAIL SCANNER -->
+
+            <section class="scanner-card">
+
+                <div class="scanner-card-header">
+
+                    <div class="scanner-icon">
+
+                        <i class="bi bi-envelope-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Email Phishing Detection</h3>
+
+                        <p>
+                            Identify suspicious and fraudulent emails.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form action="{{ url_for('scan') }}"
+                      method="POST"
+                      class="scanner-form"
+                      onsubmit="return handleScan(this)">
+
+
+                    <input type="hidden"
+                           name="scan_type"
+                           value="email">
+
+
+                    <label for="email_input"
+                           class="scanner-label">
+
+                        <i class="bi bi-envelope"></i>
+
+                        Email Content
+
+                    </label>
+
+
+                    <textarea id="email_input"
+                              name="user_input"
+                              class="scanner-input"
+                              placeholder="Paste your email subject and complete message here..."
+                              maxlength="20000"
+                              required></textarea>
+
+
+                    <div class="textarea-footer">
+
+                        <p class="scanner-hint">
+
+                            <i class="bi bi-info-circle"></i>
+
+                            Embedded URLs will also be analyzed.
+
+                        </p>
+
+
+                        <span class="character-count"
+                              id="characterCount">
+
+                            0 / 20000
+
+                        </span>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="scanner-submit">
+
+                        <i class="bi bi-shield-check"></i>
+
+                        <span>Scan Email</span>
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+        </div>
+
+
+        <!-- ================= SECURITY INFORMATION ================= -->
+
+        <div class="scanner-info">
+
+            <i class="bi bi-shield-lock-fill"></i>
+
+            <div>
+
+                <h4>Stay Protected Online</h4>
+
+                <p>
+                    PhishVision combines Machine Learning and Threat
+                    Intelligence to identify potential phishing threats.
+                    Detection results are based on available models,
+                    trusted-domain checks and threat intelligence data.
+                    Always verify suspicious links before opening them.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="scanner-footer">
+
+    <p>
+        © 2026 <span>PhishVision</span>. All Rights Reserved.
+    </p>
+
+    <p>
+        Built for a safer digital future.
+    </p>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    // URL EXAMPLES
+
+    function setURL(url) {
+
+        const input = document.getElementById("url_input");
+
+        input.value = url;
+
+        input.focus();
+
+    }
+
+
+    // EMAIL CHARACTER COUNTER
+
+    const emailInput = document.getElementById("email_input");
+
+    const characterCount = document.getElementById("characterCount");
+
+
+    emailInput.addEventListener("input", function () {
+
+        characterCount.textContent =
+            `${this.value.length} / 20000`;
+
+    });
+
+
+    // SCAN LOADING STATE
+
+    function handleScan(form) {
+
+        const input = form.querySelector(
+            '[name="user_input"]'
+        );
+
+        const button = form.querySelector(
+            '.scanner-submit'
+        );
+
+        if (!input.value.trim()) {
+
+            input.focus();
+
+            return false;
+
+        }
+
+        button.disabled = true;
+
+        button.innerHTML = `
+            <i class="bi bi-arrow-repeat"></i>
+            <span>Analyzing...</span>
+        `;
+
+        return true;
+
+    }
+
+
+    // AUTO DISMISS FLASH MESSAGES
+
+    document.querySelectorAll(".scanner-alert").forEach(
+        function (alert) {
+
+            setTimeout(function () {
+
+                if (alert && alert.parentElement) {
+
+                    alert.style.opacity = "0";
+
+                    alert.style.transition = "opacity 0.4s";
+
+                    setTimeout(function () {
+
+                        alert.remove();
+
+                    }, 400);
+
+                }
+
+            }, 6000);
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

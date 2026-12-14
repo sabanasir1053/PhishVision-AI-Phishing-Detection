@@ -1,0 +1,1182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="PhishVision AI-powered phishing detection and security report.">
+
+    <title>Detection Report | PhishVision</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #050B08;
+            --bg-secondary: #08120C;
+            --card: #101D16;
+            --green: #00FF75;
+            --green-light: #75FFB2;
+            --text: #E2FFE9;
+            --muted: #A3C9AE;
+            --border: rgba(0, 255, 117, 0.15);
+            --danger: #FF5C70;
+            --warning: #FFC857;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--green);
+            letter-spacing: -0.8px;
+        }
+
+        .logo span {
+            color: var(--text);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 40px auto;
+        }
+
+        /* REPORT HEADER */
+
+        .page-heading {
+            position: relative;
+            padding: 32px;
+            margin-bottom: 28px;
+            background: linear-gradient(120deg, #101D16, #08120C);
+            border: 1px solid rgba(0, 255, 117, 0.18);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .page-heading::before {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            right: -55px;
+            top: -100px;
+            background: rgba(0, 255, 117, 0.07);
+            border-radius: 50%;
+        }
+
+        .page-heading::after {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            right: 80px;
+            bottom: -100px;
+            background: rgba(0, 255, 117, 0.04);
+            border-radius: 50%;
+        }
+
+        .report-label {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            margin-bottom: 16px;
+        }
+
+        .report-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--green);
+        }
+
+        .page-heading h1 {
+            position: relative;
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 11px;
+            letter-spacing: -1.2px;
+        }
+
+        .page-heading h1 span {
+            color: var(--green);
+        }
+
+        .page-heading p {
+            position: relative;
+            max-width: 680px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .report-accent {
+            position: relative;
+            width: 58px;
+            height: 3px;
+            background: var(--green);
+            border-radius: 5px;
+            margin-top: 20px;
+            box-shadow: 0 0 12px rgba(0, 255, 117, 0.4);
+        }
+
+        /* CARDS */
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .card-heading h2 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .card-heading h2 span {
+            color: var(--green);
+        }
+
+        /* BADGES */
+
+        .badge {
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-phishing {
+            color: #FF8B98;
+            background: rgba(255, 92, 112, 0.13);
+            border: 1px solid rgba(255, 92, 112, 0.3);
+        }
+
+        .badge-legitimate {
+            color: var(--green-light);
+            background: rgba(0, 255, 117, 0.10);
+            border: 1px solid rgba(0, 255, 117, 0.3);
+        }
+
+        .badge-suspicious {
+            color: var(--warning);
+            background: rgba(255, 200, 87, 0.10);
+            border: 1px solid rgba(255, 200, 87, 0.3);
+        }
+
+        /* RESULT */
+
+        .result-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .result-status {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 190px;
+        }
+
+        .result-status .label {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .result-status h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .result-status h2.phishing {
+            color: var(--danger);
+        }
+
+        .result-status h2.legitimate {
+            color: var(--green);
+        }
+
+        .result-status h2.suspicious {
+            color: var(--warning);
+        }
+
+        .result-status p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* CONFIDENCE */
+
+        .confidence-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .confidence-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 13px;
+            font-size: 13px;
+        }
+
+        .confidence-top span:first-child {
+            color: var(--muted);
+        }
+
+        .confidence-top strong {
+            color: var(--green);
+            font-size: 19px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 11px;
+            border-radius: 20px;
+            background: #26382D;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: var(--green);
+        }
+
+        .progress-fill.phishing {
+            background: var(--danger);
+        }
+
+        .progress-fill.suspicious {
+            background: var(--warning);
+        }
+
+        .confidence-note {
+            margin-top: 13px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* SCAN DETAILS */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .detail-item {
+            padding: 15px;
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            overflow-wrap: anywhere;
+        }
+
+        .detail-item small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 9px;
+        }
+
+        .detail-item strong {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        /* DETECTION EXPLANATION */
+
+        .explanation-box {
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            border-left: 4px solid var(--green);
+        }
+
+        .explanation-box.phishing {
+            border-left-color: var(--danger);
+        }
+
+        .explanation-box.legitimate {
+            border-left-color: var(--green);
+        }
+
+        .explanation-box.suspicious {
+            border-left-color: var(--warning);
+        }
+
+        .explanation-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 17px;
+            line-height: 1.6;
+        }
+
+        .explanation-title.phishing {
+            color: var(--danger);
+        }
+
+        .explanation-title.legitimate {
+            color: var(--green);
+        }
+
+        .explanation-title.suspicious {
+            color: var(--warning);
+        }
+
+        .reason-text {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+            white-space: pre-line;
+        }
+
+        /* DYNAMIC REASON LIST */
+
+        .reason-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .reason-list li {
+            position: relative;
+            padding: 12px 14px 12px 38px;
+            margin-bottom: 11px;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .reason-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .reason-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 14px;
+            top: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .explanation-box.phishing .reason-list li::before {
+            content: "!";
+            color: var(--danger);
+        }
+
+        .explanation-box.suspicious .reason-list li::before {
+            content: "!";
+            color: var(--warning);
+        }
+
+        .explanation-box.legitimate .reason-list li::before {
+            content: "✓";
+            color: var(--green);
+        }
+
+        /* THREAT INTELLIGENCE */
+
+        .threat-status {
+            padding: 17px;
+            background: var(--bg-secondary);
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .threat-status p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .threat-label {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .threat-found {
+            color: var(--danger);
+        }
+
+        .threat-safe {
+            color: var(--green);
+        }
+
+        .threat-unknown {
+            color: var(--warning);
+        }
+
+        .threat-note {
+            margin-top: 18px;
+            padding: 15px;
+            background: rgba(0, 255, 117, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* EMBEDDED URLS */
+
+        .embedded-url {
+            padding: 15px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            margin-bottom: 12px;
+        }
+
+        .embedded-url:last-child {
+            margin-bottom: 0;
+        }
+
+        .embedded-url p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .embedded-url strong {
+            font-size: 12px;
+        }
+
+        /* BUTTONS */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            padding: 12px 21px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: #041009;
+            border: 1px solid var(--green);
+        }
+
+        .btn-primary:hover {
+            background: var(--green-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--green);
+            border: 1px solid var(--green);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 255, 117, 0.08);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 22px;
+            margin-top: 50px;
+            text-align: center;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 750px) {
+
+            .navbar {
+                padding: 17px 5%;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .page-heading {
+                padding: 25px 21px;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .result-main,
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-status h2 {
+                font-size: 26px;
+            }
+
+            .card {
+                padding: 19px;
+            }
+
+            .threat-status {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        /* PRINT */
+
+        @media print {
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .navbar,
+            .actions,
+            footer {
+                display: none;
+            }
+
+            .page-heading,
+            .card {
+                break-inside: avoid;
+                background: white;
+                color: black;
+                border: 1px solid #ccc;
+                box-shadow: none;
+            }
+
+            .detail-item,
+            .explanation-box,
+            .threat-status,
+            .embedded-url,
+            .reason-list li {
+                background: white;
+                color: black;
+            }
+
+            .reason-text,
+            .reason-list li,
+            .page-heading p,
+            .confidence-note,
+            .detail-item small {
+                color: #333;
+            }
+
+            .page-heading h1,
+            .card-heading h2,
+            .detail-item strong {
+                color: black;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+{% set prediction = result.prediction | default('Unknown') %}
+{% set prediction_lower = prediction | lower %}
+{% set probability = result.probability | default(0) | float %}
+{% set risk = result.risk_level | default('Unknown') %}
+{% set scan_type = result.scan_type | default('URL') %}
+
+<nav class="navbar">
+
+    <a href="{{ url_for('index') }}" class="logo">
+        Phish<span>Vision</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('scanning') }}">Scan Now</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('analytics') }}">Analytics</a>
+    </div>
+
+</nav>
+
+<main class="container">
+
+    <!-- REPORT HEADER -->
+
+    <div class="page-heading">
+
+        <div class="report-label">
+            <span class="report-dot"></span>
+            PHISHVISION SECURITY ANALYSIS
+        </div>
+
+        <h1>
+            Detection <span>Report</span>
+        </h1>
+
+        <p>
+            Your security scan has been completed.
+            Review the detection verdict, phishing probability,
+            threat intelligence findings and security explanation.
+        </p>
+
+        <div class="report-accent"></div>
+
+    </div>
+
+    <!-- FINAL RESULT -->
+
+    <section class="result-main">
+
+        <div class="card result-status">
+
+            <span class="label">Final Detection Result</span>
+
+            <h2 class="
+                {% if prediction_lower == 'phishing' %}
+                    phishing
+                {% elif prediction_lower == 'legitimate' %}
+                    legitimate
+                {% else %}
+                    suspicious
+                {% endif %}
+            ">
+                {{ prediction | upper }}
+            </h2>
+
+            <div>
+
+                {% if prediction_lower == 'phishing' %}
+
+                    <span class="badge badge-phishing">
+                        Phishing Detected
+                    </span>
+
+                {% elif prediction_lower == 'legitimate' %}
+
+                    <span class="badge badge-legitimate">
+                        Legitimate Result
+                    </span>
+
+                {% else %}
+
+                    <span class="badge badge-suspicious">
+                        Suspicious Activity
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            <p style="margin-top: 15px;">
+                Risk Level:
+                <strong>{{ risk | upper }}</strong>
+            </p>
+
+        </div>
+
+        <div class="card confidence-box">
+
+            <div class="confidence-top">
+
+                <span>Phishing Probability</span>
+
+                <strong>
+                    {{ "%.2f"|format(probability) }}%
+                </strong>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div class="progress-fill
+                    {% if prediction_lower == 'phishing' %}
+                        phishing
+                    {% elif prediction_lower == 'suspicious' %}
+                        suspicious
+                    {% endif %}
+                "
+                style="width: {{ [100, [0, probability]|max]|min }}%;">
+                </div>
+
+            </div>
+
+            <p class="confidence-note">
+                This percentage represents the phishing probability
+                reported by the detection pipeline. It is not a
+                guarantee that a website or email is safe or malicious.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- SCAN INFORMATION -->
+
+    <section class="card">
+
+        <div class="card-heading">
+            <h2>Scan <span>Information</span></h2>
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <small>Scan Type</small>
+                <strong>{{ scan_type }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <small>Risk Level</small>
+                <strong>{{ risk }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <small>ML Model Prediction</small>
+                <strong>
+                    {{ result.model_prediction | default('Not available') }}
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <small>Domain Verification</small>
+                <strong>
+                    {{ result.domain_prediction | default('Not available') }}
+                </strong>
+            </div>
+
+            {% if result.decision_source %}
+
+            <div class="detail-item">
+                <small>Decision Source</small>
+                <strong>{{ result.decision_source }}</strong>
+            </div>
+
+            {% endif %}
+
+            {% if result.trusted_domain is defined %}
+
+            <div class="detail-item">
+                <small>Trusted Domain</small>
+
+                <strong>
+                    {% if result.trusted_domain %}
+                        Verified Trusted Domain
+                    {% else %}
+                        Not in Trusted Domain List
+                    {% endif %}
+                </strong>
+            </div>
+
+            {% endif %}
+
+            {% if result.url %}
+
+            <div class="detail-item" style="grid-column: 1 / -1;">
+                <small>Scanned URL</small>
+                <strong>{{ result.url }}</strong>
+            </div>
+
+            {% endif %}
+
+            {% if result.email %}
+
+            <div class="detail-item" style="grid-column: 1 / -1;">
+                <small>Scanned Email</small>
+                <strong style="white-space: pre-wrap;">
+                    {{ result.email }}
+                </strong>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <!-- DYNAMIC DETECTION EXPLANATION -->
+
+    {% if result.reasons or result.reason %}
+
+    <section class="card">
+
+        <div class="card-heading">
+
+            <h2>Detection <span>Explanation</span></h2>
+
+            <span class="badge
+                {% if prediction_lower == 'phishing' %}
+                    badge-phishing
+                {% elif prediction_lower == 'legitimate' %}
+                    badge-legitimate
+                {% else %}
+                    badge-suspicious
+                {% endif %}
+            ">
+                AI Analysis
+            </span>
+
+        </div>
+
+        <div class="explanation-box
+            {% if prediction_lower == 'phishing' %}
+                phishing
+            {% elif prediction_lower == 'legitimate' %}
+                legitimate
+            {% else %}
+                suspicious
+            {% endif %}
+        ">
+
+            {% if prediction_lower == 'phishing' %}
+
+                <h3 class="explanation-title phishing">
+                    🔴 Why This {{ 'Email' if scan_type|lower == 'email' else 'URL' }} Is Phishing
+                </h3>
+
+            {% elif prediction_lower == 'legitimate' %}
+
+                <h3 class="explanation-title legitimate">
+                    🟢 Why This {{ 'Email' if scan_type|lower == 'email' else 'URL' }} Appears Legitimate
+                </h3>
+
+            {% else %}
+
+                <h3 class="explanation-title suspicious">
+                    🟡 Why This {{ 'Email' if scan_type|lower == 'email' else 'URL' }} Is Suspicious
+                </h3>
+
+            {% endif %}
+
+            {% if result.reasons %}
+
+                <ul class="reason-list">
+
+                    {% for reason in result.reasons %}
+
+                        <li>{{ reason }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% elif result.reason %}
+
+                <p class="reason-text">
+                    {{ result.reason }}
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+    <!-- URLHAUS THREAT INTELLIGENCE -->
+
+    {% if result.threat_source or result.threat_status or result.threat_detected is defined %}
+
+    <section class="card">
+
+        <div class="card-heading">
+
+            <h2>Threat <span>Intelligence</span></h2>
+
+            <span class="badge badge-legitimate">
+                URLhaus
+            </span>
+
+        </div>
+
+        {% set threat_status = result.threat_status | default('Unknown') | string | lower %}
+
+        <div class="threat-status">
+
+            <div>
+
+                <div class="threat-label">
+                    URLhaus Database Check
+                </div>
+
+                <p>
+                    Source:
+                    {{ result.threat_source | default('URLhaus') }}
+                </p>
+
+            </div>
+
+            <div>
+
+                {% if result.threat_detected %}
+
+                    <span class="threat-label threat-found">
+                        THREAT FOUND
+                    </span>
+
+                {% elif threat_status in ['not_found', 'clean', 'safe'] %}
+
+                    <span class="threat-label threat-safe">
+                        NOT LISTED
+                    </span>
+
+                {% else %}
+
+                    <span class="threat-label threat-unknown">
+                        {{ result.threat_status | default('UNKNOWN') | upper }}
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% if result.threat_name %}
+
+        <div class="detail-item" style="margin-top: 15px;">
+            <small>Threat Name / Tags</small>
+            <strong>{{ result.threat_name }}</strong>
+        </div>
+
+        {% endif %}
+
+        {% if result.threat_url %}
+
+        <div class="detail-item" style="margin-top: 12px;">
+            <small>Threat Intelligence Reference</small>
+            <strong>{{ result.threat_url }}</strong>
+        </div>
+
+        {% endif %}
+
+        <p class="threat-note">
+            URLhaus provides threat intelligence about URLs reported
+            as malicious. A URL not found in its database is not
+            automatically guaranteed to be safe.
+        </p>
+
+    </section>
+
+    {% endif %}
+
+    <!-- EMAIL EMBEDDED URL ANALYSIS -->
+
+    {% if result.embedded_urls %}
+
+    <section class="card">
+
+        <div class="card-heading">
+            <h2>Embedded <span>URL Analysis</span></h2>
+        </div>
+
+        {% for item in result.embedded_urls %}
+
+        <div class="embedded-url">
+
+            <p>
+                {{ item.url | default('URL not available') }}
+            </p>
+
+            <strong>
+                Prediction:
+
+                {% if item.prediction is defined %}
+
+                    {% set embedded_prediction = item.prediction | lower %}
+
+                    {% if embedded_prediction == 'phishing' %}
+
+                        <span class="threat-found">PHISHING</span>
+
+                    {% elif embedded_prediction == 'legitimate' %}
+
+                        <span class="threat-safe">LEGITIMATE</span>
+
+                    {% else %}
+
+                        <span class="threat-unknown">SUSPICIOUS</span>
+
+                    {% endif %}
+
+                {% else %}
+
+                    Not available
+
+                {% endif %}
+
+            </strong>
+
+            {% if item.probability is defined %}
+
+            <p style="margin-top:10px;">
+                Phishing Probability:
+                {{ "%.2f"|format(item.probability | float) }}%
+            </p>
+
+            {% endif %}
+
+            {% if item.reason %}
+
+            <p style="margin-top:8px;">
+                {{ item.reason }}
+            </p>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+    {% endif %}
+
+    <!-- ACTION BUTTONS -->
+
+    <div class="actions">
+
+        <a href="{{ url_for('scanning') }}" class="btn btn-primary">
+            Scan Another
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('history') }}" class="btn btn-secondary">
+            Scan History
+        </a>
+
+        <button onclick="window.print()" class="btn btn-secondary">
+            Download / Print Report
+        </button>
+
+    </div>
+
+</main>
+
+<footer class="pv-dashboard-footer">
+
+    <p>© 2026 PhishVision. All Rights Reserved.</p>
+
+    <span>Built for a safer digital future.</span>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishVision | Intelligent Cyber Protection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* HEADER LOGO SPACING */
+
+        .pg-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+        }
+
+        .pg-logo {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pg-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .pg-brand > span {
+            margin: 0;
+            padding: 0;
+            white-space: nowrap;
+        }
+
+
+        /* HERO BUTTON FIX */
+
+        .pg-hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .pg-primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            white-space: nowrap;
+            box-sizing: border-box;
+            max-width: 100%;
+            min-height: 48px;
+            padding: 13px 24px;
+            text-decoration: none;
+        }
+
+        .pg-primary-btn span {
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+
+        /* RESPONSIVE BUTTON */
+
+        @media (max-width: 480px) {
+
+            .pg-hero-actions {
+                width: 100%;
+                align-items: stretch;
+            }
+
+            .pg-hero-actions .pg-primary-btn,
+            .pg-hero-actions .pg-secondary-btn {
+                width: 100%;
+                justify-content: center;
+                box-sizing: border-box;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="pg-header">
+
+    <a href="{{ url_for('home') }}" class="pg-brand">
+
+        <div class="pg-logo">
+
+            <svg viewBox="0 0 50 50" fill="none">
+
+                <path d="M25 3L44 10V23C44 35 36 43 25 48C14 43 6 35 6 23V10L25 3Z"
+                      stroke="currentColor"
+                      stroke-width="3"/>
+
+                <path d="M17 25L22 30L34 18"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+            </svg>
+
+        </div>
+
+        <span>PHISH<span class="brand-highlight">VISION</span></span>
+
+    </a>
+
+
+    <nav class="pg-nav">
+
+        <a href="#home">Home</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#features">Features</a>
+        <a href="#about">About Us</a>
+
+    </nav>
+
+
+    <div class="pg-auth">
+
+        <a href="{{ url_for('login') }}" class="pg-login">Log In</a>
+
+        <a href="{{ url_for('register') }}" class="pg-signup">Sign Up</a>
+
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="pg-hero" id="home">
+
+
+    <!-- AI MASCOT -->
+
+    <div class="pg-hero-visual">
+
+        <div class="phishvision-hero-frame">
+
+            <img
+                src="{{ url_for('static', filename='images/phishvision-ai-logo.png') }}"
+                alt="PhishVision AI Cybersecurity Mascot"
+                class="phishvision-hero-logo"
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- INTRODUCTION -->
+
+    <div class="pg-hero-content">
+
+        <span class="pg-eyebrow">
+
+            <span class="status-dot"></span>
+
+            INTELLIGENT CYBERSECURITY PLATFORM
+
+        </span>
+
+
+        <h1>
+
+            Decode the Deception.
+
+            <span>Uncover threats before they reach you</span>
+
+        </h1>
+
+
+        <p>
+
+            PhishVision uses machine learning to analyze suspicious
+            URLs and emails, helping users identify potential phishing
+            threats and make safer online decisions.
+
+        </p>
+
+
+        <div class="pg-hero-actions">
+
+            <a href="{{ url_for('register') }}" class="pg-primary-btn">
+
+                Get Started <span>→</span>
+
+            </a>
+
+
+            <a href="#about" class="pg-secondary-btn">
+
+                Explore Platform
+
+            </a>
+
+        </div>
+
+
+        <div class="pg-trust-line">
+
+            <span>✓</span> Smarter Detection
+
+            <span>✓</span> Safer Digital Experience
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ANALYTICS SECTION -->
+
+<section class="pg-analytics" id="analytics">
+
+
+    <div class="pg-section-heading">
+
+        <span class="pg-eyebrow">PLATFORM OVERVIEW</span>
+
+        <h2>PhishVision <span>Analytics</span></h2>
+
+        <p>
+
+            A summary of URL and email detection activity
+            performed through our platform.
+
+        </p>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="pg-stats-grid">
+
+
+        <div class="pg-stat-card">
+
+            <div class="stat-icon">↗</div>
+
+            <h3>URL Scans</h3>
+
+            <div class="stat-number">
+
+                {{ total_url_scans|default(0) }}
+
+            </div>
+
+            <p>Total URLs analyzed</p>
+
+        </div>
+
+
+        <div class="pg-stat-card">
+
+            <div class="stat-icon">✉</div>
+
+            <h3>Email Scans</h3>
+
+            <div class="stat-number">
+
+                {{ total_email_scans|default(0) }}
+
+            </div>
+
+            <p>Total emails analyzed</p>
+
+        </div>
+
+
+        <div class="pg-stat-card">
+
+            <div class="stat-icon">⚠</div>
+
+            <h3>Threats Detected</h3>
+
+            <div class="stat-number">
+
+                {{ total_threats|default(0) }}
+
+            </div>
+
+            <p>Potential threats identified</p>
+
+        </div>
+
+
+        <div class="pg-stat-card">
+
+            <div class="stat-icon">✓</div>
+
+            <h3>Safe Results</h3>
+
+            <div class="stat-number">
+
+                {{ total_safe|default(0) }}
+
+            </div>
+
+            <p>Legitimate results identified</p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+
+<section class="pg-features" id="features">
+
+
+    <div class="pg-section-heading">
+
+        <span class="pg-eyebrow">WHY PHISHVISION?</span>
+
+        <h2>Protection That Makes <span>Sense</span></h2>
+
+        <p>
+
+            Helping users recognize online threats and make
+            safer decisions in the digital world.
+
+        </p>
+
+    </div>
+
+
+    <div class="pg-feature-grid">
+
+
+        <div class="pg-feature-card">
+
+            <div class="feature-icon">⌕</div>
+
+            <h3>AI-Powered Detection</h3>
+
+            <p>
+
+                Machine learning models analyze URLs and email
+                content to identify suspicious patterns.
+
+            </p>
+
+        </div>
+
+
+        <div class="pg-feature-card">
+
+            <div class="feature-icon">⚡</div>
+
+            <h3>Fast Analysis</h3>
+
+            <p>
+
+                Analyze submitted content and receive a
+                prediction through an easy-to-use interface.
+
+            </p>
+
+        </div>
+
+
+        <div class="pg-feature-card">
+
+            <div class="feature-icon">◈</div>
+
+            <h3>Understandable Results</h3>
+
+            <p>
+
+                Present detection results in a simple format
+                that is easier for users to understand.
+
+            </p>
+
+        </div>
+
+
+        <div class="pg-feature-card">
+
+            <div class="feature-icon">♧</div>
+
+            <h3>Digital Safety Awareness</h3>
+
+            <p>
+
+                Learn about phishing techniques and develop
+                safer online habits.
+
+            </p>
+
+        </div>
+
+
+        <div class="pg-feature-card">
+
+            <div class="feature-icon">⌁</div>
+
+            <h3>URL and Email Protection</h3>
+
+            <p>
+
+                Separate detection tools for suspicious links
+                and potentially harmful email content.
+
+            </p>
+
+        </div>
+
+
+        <div class="pg-feature-card">
+
+            <div class="feature-icon">🛡</div>
+
+            <h3>Security-Focused Platform</h3>
+
+            <p>
+
+                A platform designed to help users recognize
+                possible online threats.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="pg-about" id="about">
+
+
+    <div class="pg-about-content">
+
+        <span class="pg-eyebrow">ABOUT OUR PROJECT</span>
+
+        <h2>Making the Digital World <span>Safer</span></h2>
+
+        <p>
+
+            PhishVision is an Explainable AI-Based Hybrid Phishing
+            Detection System that uses Machine Learning and
+            Threat Intelligence to help identify suspicious URLs
+            and email messages.
+
+        </p>
+
+
+        <a href="{{ url_for('register') }}" class="pg-primary-btn">
+
+            Join PhishVision <span>→</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="pg-cta">
+
+
+    <div>
+
+        <span class="pg-eyebrow">
+
+            TAKE CONTROL OF YOUR ONLINE SAFETY
+
+        </span>
+
+
+        <h2>Think Before You Click.</h2>
+
+
+        <p>
+
+            Build safer digital habits with PhishVision.
+
+        </p>
+
+
+        <a href="{{ url_for('register') }}" class="pg-primary-btn">
+
+            Create Your Account: <span>→</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="pg-footer">
+
+
+    <a href="{{ url_for('home') }}" class="pg-brand">
+
+        <div class="pg-logo">
+
+            <svg viewBox="0 0 50 50" fill="none">
+
+                <path d="M25 3L44 10V23C44 35 36 43 25 48C14 43 6 35 6 23V10L25 3Z"
+                      stroke="currentColor"
+                      stroke-width="3"/>
+
+                <path d="M17 25L22 30L34 18"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+            </svg>
+
+        </div>
+
+
+        <span>PHISH<span class="brand-highlight">VISION</span></span>
+
+    </a>
+
+
+    <p>Don't Trust Every Link. Verify Before You Click.</p>
+
+
+    <div class="footer-line"></div>
+
+
+    <small>
+
+        © 2026 PhishVision. All Rights Reserved.
+
+        Built for a safer digital future.
+
+    </small>
+
+</footer>
+
+
+</body>
+</html>

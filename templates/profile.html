@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your PhishVision account and security settings.">
+    <title>My Profile | PhishVision</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #050B08; color: #E2FFE9; font-family: 'Inter', sans-serif; }
+        .profile-page { min-height: 100vh; display: flex; flex-direction: column; }
+        .profile-topbar { height: 76px; padding: 0 5%; display: flex; align-items: center; justify-content: space-between; background: #08120C; border-bottom: 1px solid rgba(0,255,117,.14); }
+        .profile-brand { color: #E2FFE9; font-size: 23px; font-weight: 800; text-decoration: none; }
+        .profile-brand i { color: #00FF75; margin-right: 8px; }
+        .brand-accent { color: #00FF75; }
+        .topbar-user { display: flex; align-items: center; gap: 12px; color: #B6D3C0; font-size: 13px; }
+        .topbar-user i { color: #00FF75; font-size: 23px; }
+        .profile-main { width: 100%; max-width: 1120px; margin: auto; padding: 40px 25px; flex: 1; }
+        .profile-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+        .heading-label { color: #00FF75; font-size: 11px; font-weight: 800; letter-spacing: 1.8px; }
+        .profile-heading h1 { font-size: 30px; font-weight: 800; margin: 10px 0; }
+        .profile-heading p { color: #9BB5A3; font-size: 14px; margin: 0; }
+        .back-btn { display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; border: 1px solid #294333; border-radius: 8px; color: #75FFB2; text-decoration: none; font-size: 13px; transition: .3s; }
+        .back-btn:hover { border-color: #00FF75; background: rgba(0,255,117,.08); color: #00FF75; }
+        .profile-overview { display: flex; align-items: center; gap: 25px; padding: 27px; background: linear-gradient(120deg,#101D16,#0A160F); border: 1px solid rgba(0,255,117,.18); border-radius: 13px; margin-bottom: 25px; }
+        .avatar-wrapper { position: relative; width: 105px; height: 105px; flex-shrink: 0; }
+        .profile-avatar { width: 105px; height: 105px; object-fit: cover; border-radius: 50%; background: #08120C; border: 3px solid #00FF75; }
+        .camera-button { position: absolute; right: 0; bottom: 0; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; background: #00FF75; color: #050B08; border-radius: 50%; border: 3px solid #101D16; cursor: pointer; }
+        .camera-button input { display: none; }
+        .profile-overview-info h2 { font-size: 20px; font-weight: 800; margin: 0 0 7px; }
+        .profile-overview-info p { color: #9BB5A3; font-size: 13px; margin: 0 0 12px; }
+        .account-status { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 20px; background: rgba(0,255,117,.09); color: #75FFB2; font-size: 11px; font-weight: 700; }
+        .account-status i { font-size: 8px; }
+        .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+        .profile-card { background: #101D16; border: 1px solid rgba(0,255,117,.16); border-radius: 13px; padding: 26px; }
+        .card-heading { display: flex; align-items: center; gap: 12px; padding-bottom: 19px; border-bottom: 1px solid #294333; margin-bottom: 23px; }
+        .card-icon { width: 39px; height: 39px; display: flex; align-items: center; justify-content: center; background: rgba(0,255,117,.09); border-radius: 9px; color: #00FF75; font-size: 18px; }
+        .card-heading h3 { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+        .card-heading p { color: #819B8A; font-size: 11px; margin: 0; }
+        .input-group-custom { display: flex; flex-direction: column; gap: 9px; margin-bottom: 19px; }
+        .input-group-custom label { font-size: 12px; font-weight: 700; color: #C5E5D0; }
+        .input-wrapper { position: relative; }
+        .input-wrapper > i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #789181; font-size: 16px; }
+        .input-group-custom input { width: 100%; padding: 13px 42px; border: 1px solid #294333; border-radius: 8px; outline: none; background: #08120C; color: #E2FFE9; font-family: inherit; font-size: 13px; transition: .3s; }
+        .input-group-custom input:focus { border-color: #00FF75; box-shadow: 0 0 0 3px rgba(0,255,117,.07); }
+        .input-group-custom input::placeholder { color: #718779; }
+        .password-toggle { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: #789181; cursor: pointer; font-size: 16px; }
+        .password-toggle:hover { color: #00FF75; }
+        .form-note { color: #819B8A; font-size: 11px; line-height: 1.7; margin: 0 0 20px; }
+        .image-note { color: #819B8A; font-size: 11px; margin-top: 10px; }
+        .profile-message { padding: 13px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; }
+        .profile-message.success { background: rgba(0,255,117,.10); border: 1px solid rgba(0,255,117,.25); color: #75FFB2; }
+        .profile-message.danger { background: rgba(255,60,60,.10); border: 1px solid rgba(255,60,60,.25); color: #FFAAAA; }
+        .profile-message.warning { background: rgba(255,193,7,.10); border: 1px solid rgba(255,193,7,.25); color: #FFE08A; }
+        .profile-actions { display: flex; justify-content: flex-end; gap: 13px; margin-top: 25px; }
+        .cancel-btn, .save-btn { padding: 13px 23px; border-radius: 8px; font-size: 13px; font-weight: 800; text-decoration: none; cursor: pointer; transition: .3s; }
+        .cancel-btn { background: #08120C; border: 1px solid #294333; color: #B6D3C0; }
+        .cancel-btn:hover { border-color: #00FF75; color: #00FF75; }
+        .save-btn { background: #00FF75; border: 1px solid #00FF75; color: #050B08; }
+        .save-btn:hover { background: #75FFB2; }
+        .profile-footer { text-align: center; padding: 22px; background: #08120C; border-top: 1px solid rgba(0,255,117,.12); color: #789181; font-size: 12px; }
+        .profile-footer p { margin: 0 0 5px; }
+        @media(max-width: 850px) { .profile-grid { grid-template-columns: 1fr; } }
+        @media(max-width: 600px) {
+            .profile-main { padding: 25px 15px; }
+            .profile-heading h1 { font-size: 25px; }
+            .profile-overview { padding: 20px; gap: 16px; }
+            .avatar-wrapper, .profile-avatar { width: 85px; height: 85px; }
+            .profile-overview-info h2 { font-size: 16px; }
+            .profile-card { padding: 20px; }
+            .profile-actions { flex-direction: column-reverse; }
+            .cancel-btn, .save-btn { width: 100%; text-align: center; }
+            .topbar-user span { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="profile-page">
+    <header class="profile-topbar">
+        <a href="{{ url_for('dashboard') }}" class="profile-brand">
+            <i class="bi bi-shield-lock-fill"></i>
+            Phish<span class="brand-accent">Vision</span>
+        </a>
+        <div class="topbar-user">
+            <i class="bi bi-person-circle"></i>
+            <span>{{ session.get('full_name', 'User') }}</span>
+        </div>
+    </header>
+
+    <main class="profile-main">
+        <section class="profile-heading">
+            <div>
+                <span class="heading-label">ACCOUNT SETTINGS</span>
+                <h1>My Profile</h1>
+                <p>Manage your personal information and account security.</p>
+            </div>
+            <a href="{{ url_for('dashboard') }}" class="back-btn">
+                <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="profile-message {{ category|e }}">
+                        <i class="bi bi-info-circle"></i> {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('profile') }}" enctype="multipart/form-data">
+            <section class="profile-overview">
+                <div class="avatar-wrapper">
+                    <img
+                        src="{{ url_for('static', filename=user.profile_picture) if user.profile_picture else url_for('static', filename='images/default-avatar.png') }}"
+                        alt="Profile Picture"
+                        class="profile-avatar"
+                        id="profilePreview"
+                    >
+                    <label class="camera-button" title="Change Profile Picture">
+                        <i class="bi bi-camera-fill"></i>
+                        <input
+                            type="file"
+                            name="profile_picture"
+                            id="profilePicture"
+                            accept="image/png,image/jpeg,image/webp,image/avif"
+                        >
+                    </label>
+                </div>
+
+                <div class="profile-overview-info">
+                    <h2>{{ user.full_name }}</h2>
+                    <p>{{ user.email }}</p>
+                    <span class="account-status">
+                        <i class="bi bi-circle-fill"></i> Active Account
+                    </span>
+                    <p class="image-note">Supported: PNG, JPG, JPEG, WEBP and AVIF (Maximum 5 MB)</p>
+                </div>
+            </section>
+
+            <div class="profile-grid">
+                <section class="profile-card">
+                    <div class="card-heading">
+                        <div class="card-icon"><i class="bi bi-person-fill"></i></div>
+                        <div>
+                            <h3>Personal Information</h3>
+                            <p>Update your account details</p>
+                        </div>
+                    </div>
+
+                    <div class="input-group-custom">
+                        <label for="full_name">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="bi bi-person"></i>
+                            <input type="text" id="full_name" name="full_name"
+                                   value="{{ user.full_name }}"
+                                   placeholder="Enter your full name"
+                                   maxlength="100" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group-custom">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="bi bi-envelope"></i>
+                            <input type="email" id="email" name="email"
+                                   value="{{ user.email }}"
+                                   placeholder="Enter your email"
+                                   maxlength="150" required>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="profile-card">
+                    <div class="card-heading">
+                        <div class="card-icon"><i class="bi bi-shield-lock-fill"></i></div>
+                        <div>
+                            <h3>Account Security</h3>
+                            <p>Change your account password</p>
+                        </div>
+                    </div>
+
+                    <p class="form-note">
+                        Leave both password fields empty if you do not want
+                        to change your current password.
+                    </p>
+
+                    <div class="input-group-custom">
+                        <label for="new_password">New Password</label>
+                        <div class="input-wrapper">
+                            <i class="bi bi-lock"></i>
+                            <input type="password" id="new_password" name="new_password"
+                                   placeholder="Enter new password"
+                                   autocomplete="new-password">
+                            <button type="button" class="password-toggle"
+                                    data-target="new_password" aria-label="Show password">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-group-custom">
+                        <label for="confirm_password">Confirm New Password</label>
+                        <div class="input-wrapper">
+                            <i class="bi bi-lock-fill"></i>
+                            <input type="password" id="confirm_password" name="confirm_password"
+                                   placeholder="Confirm new password"
+                                   autocomplete="new-password">
+                            <button type="button" class="password-toggle"
+                                    data-target="confirm_password" aria-label="Show password">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="profile-actions">
+                <a href="{{ url_for('dashboard') }}" class="cancel-btn">Cancel</a>
+                <button type="submit" class="save-btn">
+                    <i class="bi bi-check-circle-fill"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="profile-footer">
+        <p>© 2026 PhishVision. All Rights Reserved.</p>
+        <span>Built for a safer digital future.</span>
+    </footer>
+</div>
+
+<script>
+    // PROFILE IMAGE PREVIEW
+    const profileInput = document.getElementById("profilePicture");
+    const profilePreview = document.getElementById("profilePreview");
+    let currentPreviewURL = null;
+
+    profileInput.addEventListener("change", function () {
+        const file = this.files[0];
+        if (!file) return;
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/avif"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+            alert("Please select a JPG, PNG, WEBP or AVIF image.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("Image size must be less than 5 MB.");
+            this.value = "";
+            return;
+        }
+
+        if (currentPreviewURL) {
+            URL.revokeObjectURL(currentPreviewURL);
+        }
+
+        currentPreviewURL = URL.createObjectURL(file);
+        profilePreview.src = currentPreviewURL;
+    });
+
+    // SHOW / HIDE PASSWORD
+    document.querySelectorAll(".password-toggle").forEach(button => {
+        button.addEventListener("click", function () {
+            const target = document.getElementById(this.dataset.target);
+            const icon = this.querySelector("i");
+
+            if (target.type === "password") {
+                target.type = "text";
+                icon.classList.replace("bi-eye", "bi-eye-slash");
+                this.setAttribute("aria-label", "Hide password");
+            } else {
+                target.type = "password";
+                icon.classList.replace("bi-eye-slash", "bi-eye");
+                this.setAttribute("aria-label", "Show password");
+            }
+        });
+    });
+
+    // PASSWORD CONFIRMATION
+    document.querySelector("form").addEventListener("submit", function (event) {
+        const password = document.getElementById("new_password").value;
+        const confirmPassword = document.getElementById("confirm_password").value;
+
+        if (password || confirmPassword) {
+            if (password !== confirmPassword) {
+                event.preventDefault();
+                alert("New password and confirmation password do not match.");
+                return;
+            }
+
+            if (password.length < 8) {
+                event.preventDefault();
+                alert("Password must contain at least 8 characters.");
+            }
+        }
+    });
+</script>
+</body>
+</html>

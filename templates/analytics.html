@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics | PhishVision</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+        .analytics-page {
+            min-height: 100vh;
+            background: #050B08;
+            color: #E2FFE9;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .analytics-navbar {
+            background: #08120C;
+            border-bottom: 1px solid #164B32;
+            padding: 16px 0;
+        }
+
+        .analytics-nav-inner {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .analytics-brand {
+            color: #00FF75;
+            font-size: 23px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .analytics-brand i {
+            margin-right: 7px;
+        }
+
+        .analytics-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.analytics-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #00FF75;
+    background: #0B1B12;
+    text-decoration: none;
+    border: 1px solid #00A94F;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.analytics-nav-btn i {
+    font-size: 16px;
+}
+
+.analytics-nav-btn:hover {
+    color: #041109;
+    background: #00FF75;
+    border-color: #00FF75;
+    box-shadow: 0 0 15px rgba(0, 255, 117, 0.25);
+    transform: translateY(-2px);
+}
+
+.analytics-nav-btn:focus-visible {
+    outline: 2px solid #00FF75;
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .analytics-nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 9px;
+    }
+}
+
+        .analytics-main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .analytics-heading {
+            margin-bottom: 30px;
+        }
+
+        .analytics-heading h1 {
+            color: #00FF75;
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .analytics-heading p {
+            color: #A3C9AE;
+            margin-top: 8px;
+        }
+
+        /* STATISTICS */
+
+        .analytics-stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .analytics-stat-card {
+            background: #101D16;
+            border: 1px solid #245C3B;
+            border-radius: 13px;
+            padding: 20px;
+            min-width: 0;
+            transition: 0.3s;
+        }
+
+        .analytics-stat-card:hover {
+            border-color: #00FF75;
+            transform: translateY(-3px);
+        }
+
+        .analytics-stat-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #14271B;
+            color: #00FF75;
+            border-radius: 10px;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .analytics-stat-card h3 {
+            color: #00FF75;
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .analytics-stat-card p {
+            color: #A3C9AE;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* CHART GRID */
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .analytics-card {
+            background: #101D16;
+            border: 1px solid #245C3B;
+            border-radius: 14px;
+            padding: 24px;
+            min-width: 0;
+        }
+
+        .analytics-card h4 {
+            color: #00FF75;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .analytics-footer {
+            background: #08120C;
+            border-top: 1px solid #164B32;
+            color: #8EAD99;
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+
+            .analytics-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .analytics-nav-inner {
+                flex-direction: column;
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .analytics-heading h1 {
+                font-size: 26px;
+            }
+
+        }
+
+        @media (max-width: 420px) {
+
+            .analytics-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-card {
+                padding: 17px;
+            }
+
+            .analytics-main {
+                padding: 25px 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="analytics-page">
+
+
+<!-- NAVBAR -->
+
+<nav class="analytics-navbar">
+
+    <div class="analytics-nav-inner">
+
+        <a href="{{ url_for('home') }}"
+           class="analytics-brand">
+
+            <i class="bi bi-shield-lock-fill"></i>
+            PhishVision
+
+        </a>
+
+        <div class="analytics-nav-links">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="analytics-nav-btn">
+
+                <i class="bi bi-speedometer2"></i>
+                Dashboard
+
+            </a>
+
+            <a href="{{ url_for('scanning') }}"
+               class="analytics-nav-btn">
+
+                <i class="bi bi-search"></i>
+                Scanner
+
+            </a>
+
+            <a href="{{ url_for('history') }}"
+               class="analytics-nav-btn">
+
+                <i class="bi bi-clock-history"></i>
+                History
+
+            </a>
+
+            <a href="{{ url_for('logout') }}"
+               class="analytics-nav-btn">
+
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="analytics-main">
+
+
+    <!-- HEADING -->
+
+    <div class="analytics-heading">
+
+        <h1>
+            <i class="bi bi-graph-up-arrow"></i>
+            Security Analytics
+        </h1>
+
+        <p>
+            Monitor phishing detection performance and scanning statistics.
+        </p>
+
+    </div>
+
+
+    <!-- STATISTICS CARDS -->
+
+    <section class="analytics-stats">
+
+
+        <!-- TOTAL SCANS -->
+
+        <div class="analytics-stat-card">
+
+            <div class="analytics-stat-icon">
+                <i class="bi bi-search"></i>
+            </div>
+
+            <h3>{{ stats.total_scans|default(0) }}</h3>
+
+            <p>Total Scans</p>
+
+        </div>
+
+
+        <!-- PHISHING -->
+
+        <div class="analytics-stat-card">
+
+            <div class="analytics-stat-icon">
+                <i class="bi bi-exclamation-triangle"></i>
+            </div>
+
+            <h3>{{ stats.phishing_scans|default(0) }}</h3>
+
+            <p>Phishing Detected</p>
+
+        </div>
+
+
+        <!-- LEGITIMATE -->
+
+        <div class="analytics-stat-card">
+
+            <div class="analytics-stat-icon">
+                <i class="bi bi-shield-check"></i>
+            </div>
+
+            <h3>{{ stats.legitimate_scans|default(0) }}</h3>
+
+            <p>Legitimate Scans</p>
+
+        </div>
+
+
+        <!-- SUSPICIOUS -->
+
+        <div class="analytics-stat-card">
+
+            <div class="analytics-stat-icon">
+                <i class="bi bi-shield-exclamation"></i>
+            </div>
+
+            <h3>{{ stats.suspicious_scans|default(0) }}</h3>
+
+            <p>Suspicious Scans</p>
+
+        </div>
+
+
+        <!-- DETECTION RATE -->
+
+        <div class="analytics-stat-card">
+
+            <div class="analytics-stat-icon">
+                <i class="bi bi-percent"></i>
+            </div>
+
+            <h3>{{ phishing_percentage|default(0)|round(2) }}%</h3>
+
+            <p>Phishing Detection Rate</p>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- CHARTS -->
+
+    <section class="analytics-grid">
+
+
+        <!-- DAILY ACTIVITY -->
+
+        <div class="analytics-card">
+
+            <h4>
+                <i class="bi bi-activity"></i>
+                Daily Scan Activity
+            </h4>
+
+            <div class="chart-container">
+
+                <canvas id="dailyChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- SCAN TYPE -->
+
+        <div class="analytics-card">
+
+            <h4>
+                <i class="bi bi-bar-chart-line"></i>
+                Scan Type Comparison
+            </h4>
+
+            <div class="chart-container">
+
+                <canvas id="scanTypeChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- DETECTION DISTRIBUTION -->
+
+        <div class="analytics-card">
+
+            <h4>
+                <i class="bi bi-pie-chart"></i>
+                Detection Distribution
+            </h4>
+
+            <div class="chart-container">
+
+                <canvas id="detectionChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECURITY OVERVIEW -->
+
+        <div class="analytics-card">
+
+            <h4>
+                <i class="bi bi-shield-lock"></i>
+                URL and Email Statistics
+            </h4>
+
+            <div class="chart-container">
+
+                <canvas id="overviewChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="analytics-footer">
+
+    <div>
+        © 2026 PhishVision. All Rights Reserved.
+    </div>
+
+    <div>
+        Built for a safer digital future.
+    </div>
+
+</footer>
+
+
+<!-- CHART DATA -->
+
+<script id="analytics-data" type="application/json">
+
+{
+    "daily": {{ daily_data|default([])|tojson }},
+    "scanTypes": {{ scan_type_data|default([])|tojson }},
+    "stats": {{ stats|default({})|tojson }},
+    "chartData": {{ chart_data|default([])|tojson }}
+}
+
+</script>
+
+
+<!-- CHART CONFIGURATION -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const dataElement = document.getElementById("analytics-data");
+
+    const analyticsData = JSON.parse(dataElement.textContent);
+
+    const stats = analyticsData.stats || {};
+
+    const dailyData = analyticsData.daily || [];
+
+    const scanTypeData = analyticsData.scanTypes || [];
+
+    const chartData = analyticsData.chartData || [];
+
+
+    if (typeof Chart === "undefined") {
+
+        console.error("Chart.js could not be loaded.");
+
+        return;
+
+    }
+
+
+    // GLOBAL CHART SETTINGS
+
+    Chart.defaults.color = "#A3C9AE";
+
+    Chart.defaults.font.family = "Inter, sans-serif";
+
+    Chart.defaults.plugins.legend.labels.usePointStyle = true;
+
+
+    // HELPER FUNCTIONS
+
+    function getDateLabel(item) {
+
+        return item.date || item.day || item.label || "";
+
+    }
+
+    function getCount(item) {
+
+        return Number(item.count ?? item.total ?? item.scans ?? 0);
+
+    }
+
+    function getTypeLabel(item) {
+
+        return item.scan_type || item.type || item.label || "";
+
+    }
+
+
+    // DAILY DATA
+
+    const dailyLabels = dailyData.map(getDateLabel);
+
+    const dailyValues = dailyData.map(getCount);
+
+
+    // SCAN TYPE DATA
+
+    const typeLabels = scanTypeData.map(getTypeLabel);
+
+    const typeValues = scanTypeData.map(getCount);
+
+
+    // DETECTION STATISTICS
+
+    const phishingScans = Number(stats.phishing_scans || 0);
+
+    const legitimateScans = Number(stats.legitimate_scans || 0);
+
+    const suspiciousScans = Number(stats.suspicious_scans || 0);
+
+
+    // URL AND EMAIL STATISTICS
+
+    const urlScans = scanTypeData
+
+        .filter(item =>
+            String(item.scan_type || item.type || "")
+                .toLowerCase() === "url"
+        )
+
+        .reduce((sum, item) => sum + getCount(item), 0);
+
+
+    const emailScans = scanTypeData
+
+        .filter(item =>
+            String(item.scan_type || item.type || "")
+                .toLowerCase() === "email"
+        )
+
+        .reduce((sum, item) => sum + getCount(item), 0);
+
+
+    // COMMON CHART OPTIONS
+
+    const commonOptions = {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+
+                display: true
+
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+
+                ticks: {
+
+                    precision: 0
+
+                },
+
+                grid: {
+
+                    color: "rgba(117, 255, 178, 0.10)"
+
+                }
+
+            },
+
+            x: {
+
+                grid: {
+
+                    display: false
+
+                }
+
+            }
+
+        }
+
+    };
+
+
+    // DAILY ACTIVITY CHART
+
+    new Chart(document.getElementById("dailyChart"), {
+
+        type: "line",
+
+        data: {
+
+            labels: dailyLabels,
+
+            datasets: [{
+
+                label: "Daily Scans",
+
+                data: dailyValues,
+
+                borderColor: "#00FF75",
+
+                backgroundColor: "rgba(0, 255, 117, 0.12)",
+
+                fill: true,
+
+                tension: 0.4,
+
+                pointBackgroundColor: "#75FFB2",
+
+                pointRadius: 4
+
+            }]
+
+        },
+
+        options: commonOptions
+
+    });
+
+
+    // SCAN TYPE CHART
+
+    new Chart(document.getElementById("scanTypeChart"), {
+
+        type: "bar",
+
+        data: {
+
+            labels: typeLabels,
+
+            datasets: [{
+
+                label: "Number of Scans",
+
+                data: typeValues,
+
+                backgroundColor: [
+
+                    "#00FF75",
+
+                    "#75FFB2"
+
+                ],
+
+                borderRadius: 7
+
+            }]
+
+        },
+
+        options: {
+
+            ...commonOptions,
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                }
+
+            }
+
+        }
+
+    });
+
+
+    // DETECTION DISTRIBUTION CHART
+
+    new Chart(document.getElementById("detectionChart"), {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: [
+
+                "Phishing",
+
+                "Legitimate",
+
+                "Suspicious"
+
+            ],
+
+            datasets: [{
+
+                data: [
+
+                    phishingScans,
+
+                    legitimateScans,
+
+                    suspiciousScans
+
+                ],
+
+                backgroundColor: [
+
+                    "#FF5252",
+
+                    "#00FF75",
+
+                    "#FFC107"
+
+                ],
+
+                borderColor: "#101D16",
+
+                borderWidth: 3,
+
+                hoverOffset: 10
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    display: true,
+
+                    position: "bottom"
+
+                }
+
+            }
+
+        }
+
+    });
+
+
+    // URL AND EMAIL OVERVIEW CHART
+
+    new Chart(document.getElementById("overviewChart"), {
+
+        type: "bar",
+
+        data: {
+
+            labels: [
+
+                "URL Scans",
+
+                "Email Scans"
+
+            ],
+
+            datasets: [{
+
+                label: "Total Scans",
+
+                data: [
+
+                    urlScans,
+
+                    emailScans
+
+                ],
+
+                backgroundColor: [
+
+                    "#00FF75",
+
+                    "#75FFB2"
+
+                ],
+
+                borderRadius: 7
+
+            }]
+
+        },
+
+        options: {
+
+            ...commonOptions,
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                }
+
+            }
+
+        }
+
+    });
+
+});
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
