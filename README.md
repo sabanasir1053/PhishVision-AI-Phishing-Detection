@@ -26,23 +26,7 @@ The system also provides explainable results to help users understand why a URL 
 - HTML
 - CSS
 - JavaScript
-- URLhaus Threat Intelligence API
-
-## Project Structure:
-
-AI_Phishing_Detection/
-│
-├── app.py
-├── requirements.txt
-├── .gitignore
-│
-├── database/
-├── datasets/
-├── models/
-├── results/
-├── src/
-├── static/
-└── templates/
+- URLhaus Threat Intelligence APIs
 
 ## Installation:
 ### 1. Clone the Repository
