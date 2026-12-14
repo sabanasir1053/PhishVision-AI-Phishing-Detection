@@ -28,6 +28,10 @@ The system also provides explainable results to help users understand why a URL 
 - JavaScript
 - URLhaus Threat Intelligence APIs
 
+  ## System Architecture:
+  <img width="1904" height="2012" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/f1002e7a-c10f-44eb-bac8-cd7e9e1875ea" />
+
+
 ## Installation:
 ### 1. Clone the Repository
 git clone https://github.com/sabanasir1053/PhishVision-AI-Phishing-Detection.git
