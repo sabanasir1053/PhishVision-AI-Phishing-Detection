@@ -29,6 +29,7 @@ The system also provides explainable results to help users understand why a URL 
 - URLhaus Threat Intelligence API
 
 ## Project Structure:
+
 AI_Phishing_Detection/
 │
 ├── app.py
